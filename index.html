@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZQ-Pindah Kelas</title>
+    <style>
+        :root { 
+            --primary: #1a5276; 
+            --secondary: #27ae60; 
+            --grey-light: #94a3b8; 
+            --text: #334155; 
+        }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text); 
+            max-width: 680px; 
+            margin: 20px auto; 
+            padding: 15px; 
+            background-color: #f8fafc; 
+            overflow-x: hidden; 
+        }
+
+        .card { 
+            background: white; 
+            border-radius: 16px; 
+            padding: 30px; 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02); 
+            border: 1px solid #f1f5f9; 
+            position: relative; 
+        }
+        
+        .logo-container { text-align: center; margin-bottom: 20px; }
+        .profile-logo { 
+            width: 100px; height: 100px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+            border: 2px solid #000000; 
+            transition: transform 0.3s ease; 
+        }
+        .profile-logo:hover { transform: rotate(5deg) scale(1.05); }
+
+        .header-text { 
+            margin-bottom: 20px; 
+            font-size: 0.95em; 
+            text-align: left; 
+        }
+
+        .lead-text {
+            font-size: 1.05em;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 15px !important;
+        }
+
+        .highlight-blue { color: #0056b3; font-weight: bold; }
+        .highlight-green { color: var(--secondary); font-weight: bold; }
+        
+        .bookmark-container { 
+            text-align: center; 
+            padding: 25px; 
+            background: #f8fafc; 
+            border-radius: 12px; 
+            border: 2px dashed #e2e8f0; 
+            margin-top: 15px; 
+        }
+
+        /* Button dikembalikan ke bentuk persegi (border-radius 8px) */
+        .bookmark-btn { 
+            display: inline-block; 
+            padding: 8px 25px; 
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%); 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 700; 
+            border-radius: 8px; 
+            cursor: move; 
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3); 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            font-size: 1.05em; 
+        }
+        .bookmark-btn:hover { 
+            transform: translateY(-3px) scale(1.02); 
+            box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4); 
+        }
+
+        .instruction { margin-top: 12px; font-size: 0.85em; color: #64748b; font-weight: 500; }
+        
+        .footer { 
+            margin-top: 25px; 
+            text-align: center; 
+            font-size: 0.82em; 
+            color: #94a3b8; 
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+        }
+        .dev-name { color: #0056b3; font-weight: bold; }
+        p { margin: 12px 0; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo-container">
+        <img src="FotoLogo.jpg" alt="Logo" class="profile-logo">
+    </div>
+
+    <div class="header-text">
+        <p class="lead-text">Bookmarklet interaktif ini dikembangkan secara khusus untuk <span class="highlight-green">memproses secara instan perpindahan kelas</span> peserta didik pada aplikasi Dapodik melalui bookmarklet, tanpa harus mengajukan permohonan pindah kelas ke dinas pendidikan kabupaten.</p>
+        
+        <p>Kode ini aman digunakan dan tidak mengubah data asli dalam sistem; apabila di kemudian hari terjadi perubahan pada sistem atau struktur Dapodik, maka akan dilakukan penyesuaian sebagaimana mestinya.</p>
+        
+        <p>Dikembangkan oleh <span class="highlight-blue">Abu Ammar</span>, tools ini hadir guna menunjang efektivitas kerja rekan-rekan operator dalam pengelolaan rombongan belajar pada aplikasi Dapodik, sehingga mampu memberikan kemudahan serta efisiensi waktu yang lebih signifikan.</p>
+    </div>
+    
+    <p style="text-align: center; font-size: 0.9em; font-style: italic; color: #64748b;">Silakan dibagikan agar manfaatnya dapat dirasakan lebih luas. Terima kasih.</p>
+    
+    <div class="bookmark-container">
+        <a class="bookmark-btn" onclick="return false;" href="javascript:(function(){var lokasi=window.location.href;var menunya=lokasi.split('#');if(menunya[1]=='RombonganBelajar'){document.querySelectorAll('.x-mask.x-border-box').forEach(el=>el.remove());}else{Ext.Msg.alert('Error','Gunakan fitur ini pada rombongan belajar');}})();">pindah-kelas</a>
+        <p class="instruction">Tarik tombol hijau di atas ke bilah bookmark browser Anda.</p>
+    </div>
+
+    <div class="footer">
+        Developed By <span class="dev-name">Andizzu|L</span>
+    </div>
+</div>
+
+</body>
+</html>
